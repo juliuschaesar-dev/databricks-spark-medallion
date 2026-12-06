@@ -86,6 +86,10 @@ databricks-medallion/
 
 Everything below runs via `docker run`, so your local Python version doesn't matter.
 
+> Config is split in two: `.env` (gitignored) holds credentials only; [.env.uc](.env.uc)
+> (committed, no secrets) holds the Unity Catalog layout and is also deployed with the bundle so
+> the Databricks Job can read it. Never put tokens in `.env.uc`.
+
 1. Copy `.env.example` to `.env` and fill in your workspace values:
    ```
    DATABRICKS_HOST=https://<your-workspace>.cloud.databricks.com
@@ -107,7 +111,7 @@ Everything below runs via `docker run`, so your local Python version doesn't mat
    ```
 
 4. Upload the CSVs under `data_source/` to the landing Volume
-   (`/Volumes/databricks_medallion/bronze/landing` by default — see `SOURCE_VOLUME_PATH` in `.env`):
+   (`/Volumes/databricks_medallion/bronze/landing` by default — see `SOURCE_VOLUME_PATH` in `.env.uc`):
    ```
    docker run --rm --env-file .env databricks-medallion python -m uc_setup.upload_source_files
    ```

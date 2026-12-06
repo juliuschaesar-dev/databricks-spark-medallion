@@ -12,5 +12,5 @@ CREATE SCHEMA IF NOT EXISTS {catalog}.{gold_schema}
   COMMENT 'Business-ready, joined and aggregated data';
 
 -- Volume used to land raw CSV files before bronze ingestion.
-CREATE VOLUME IF NOT EXISTS {catalog}.{bronze_schema}.landing
+CREATE VOLUME IF NOT EXISTS {catalog}.{bronze_schema}.{landing_volume}
   COMMENT 'Landing zone for raw source CSV files';

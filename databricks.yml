@@ -10,6 +10,10 @@
 bundle:
   name: databricks-medallion
 
+sync:
+  exclude:
+    - .env
+
 resources:
   jobs:
     medallion_pipeline:

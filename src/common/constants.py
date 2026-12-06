@@ -1,7 +1,14 @@
 """Fully-qualified table name constants, shared by every script and SQL template so a
 table is named in exactly one place instead of being hardcoded per file.
 """
-from src.common.config import CATALOG, BRONZE_SCHEMA, GOLD_SCHEMA, SILVER_SCHEMA, table
+from src.common.config import (
+    CATALOG,
+    BRONZE_SCHEMA,
+    GOLD_SCHEMA,
+    LANDING_VOLUME,
+    SILVER_SCHEMA,
+    table,
+)
 
 # Bronze: raw, untyped ingest of the source CSVs
 RAW_CUSTOMERS = table(BRONZE_SCHEMA, "raw_customers")
@@ -37,6 +44,7 @@ SQL_PLACEHOLDERS = {
     "bronze_schema": BRONZE_SCHEMA,
     "silver_schema": SILVER_SCHEMA,
     "gold_schema": GOLD_SCHEMA,
+    "landing_volume": LANDING_VOLUME,
     "raw_customers": RAW_CUSTOMERS,
     "raw_products": RAW_PRODUCTS,
     "raw_orders": RAW_ORDERS,

@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from src.common.config import CATALOG, GOLD_SCHEMA, SILVER_SCHEMA
 from src.common.sql_runner import run_sql_file
 
 
@@ -22,8 +23,8 @@ def test_run_sql_file_substitutes_placeholders_and_splits_statements(tmp_path: P
     run_sql_file(spark, sql_file)
 
     assert len(spark.executed) == 2
-    assert "databricks_medallion.silver.t1" in spark.executed[0]
-    assert "databricks_medallion.gold.t2" in spark.executed[1]
+    assert f"{CATALOG}.{SILVER_SCHEMA}.t1" in spark.executed[0]
+    assert f"{CATALOG}.{GOLD_SCHEMA}.t2" in spark.executed[1]
     assert "{" not in spark.executed[0]
 
 
@@ -39,7 +40,7 @@ def test_run_sql_file_ignores_semicolons_inside_string_literals(tmp_path: Path):
 
     assert len(spark.executed) == 2
     assert spark.executed[0].endswith("SELECT 'a;b', 'it''s; fine'")
-    assert "databricks_medallion.gold.t2" in spark.executed[1]
+    assert f"{CATALOG}.{GOLD_SCHEMA}.t2" in spark.executed[1]
 
 
 def test_run_sql_file_ignores_semicolons_inside_line_comments(tmp_path: Path):
@@ -54,5 +55,5 @@ def test_run_sql_file_ignores_semicolons_inside_line_comments(tmp_path: Path):
     run_sql_file(spark, sql_file)
 
     assert len(spark.executed) == 2
-    assert "databricks_medallion.silver.t1" in spark.executed[0]
-    assert "databricks_medallion.gold.t2" in spark.executed[1]
+    assert f"{CATALOG}.{SILVER_SCHEMA}.t1" in spark.executed[0]
+    assert f"{CATALOG}.{GOLD_SCHEMA}.t2" in spark.executed[1]
